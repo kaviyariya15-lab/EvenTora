@@ -9,6 +9,7 @@ const notificationSchema = new mongoose.Schema({
   event: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },
   group: { type: mongoose.Schema.Types.ObjectId, ref: 'EventGroup' },
   dedupeKey: { type: String, default: '' },
+  sourceType: { type: String, enum: ['manual', 'demo'], default: 'manual' },
   read: { type: Boolean, default: false, index: true }
 }, { timestamps: true });
 

@@ -11,6 +11,7 @@ const districtSchema = new mongoose.Schema({
   },
   source: { type: String, default: 'Indian-Districts-TopoJSON/Census 2011-2016' },
   sourceYear: { type: String, default: '2011_c/2016_c' },
+  sourceType: { type: String, enum: ['manual', 'demo'], default: 'manual' },
   aliases: [String],
   isActive: { type: Boolean, default: true }
 }, { timestamps: true });

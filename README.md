@@ -86,6 +86,15 @@ npm run seed
 
 Run it from the `backend` directory. The command is idempotent and uses stable demo source URLs, so rerunning it does not create duplicate events or modify existing real events. It refuses to run when `NODE_ENV=production`.
 
+For the complete application walkthrough, seed 19 categories with three city examples each, plus demo users, groups, memberships, saved events, notification preferences, notifications, and reports:
+
+```powershell
+cd C:\Users\KCET\Desktop\EvenTora\backend
+npm run seed:complete
+```
+
+This additive, idempotent seed refuses production mode and any MongoDB database other than `eventora`. It only updates rows carrying its own stable demo keys, creates demo accounts as inactive with random unusable password hashes, and never deletes existing records.
+
 ## All-India district demo database
 
 Seed all districts in the geographic master dataset with three demo events per district:

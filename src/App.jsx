@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import AiButton from './components/AiButton';
 import Home from './pages/Home';
@@ -13,10 +13,12 @@ import Profile from './pages/Profile';
 import EventDetails from './pages/EventDetails';
 import Groups from './pages/Groups';
 import Notifications from './pages/Notifications';
-
-function Page({ title }) {
-  return <main className="simple-page"><h1>{title}</h1><p>This section is connected and ready for the next implementation phase.</p></main>;
-}
+import AiAssistant from './pages/AiAssistant';
+import OrganizerDashboard from './pages/OrganizerDashboard';
+import AdminDashboard from './pages/AdminDashboard';
+import EventForm from './pages/EventForm';
+import SavedEvents from './pages/SavedEvents';
+import InfoPages from './pages/InfoPages';
 
 function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
@@ -36,23 +38,27 @@ export default function App() {
         <Route path="/nearby" element={<Nearby />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/groups" element={<Groups />} />
-        <Route path="/ai" element={<Page title="Event Guide AI" />} />
+        <Route path="/ai" element={<AiAssistant />} />
         <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/organizer" element={<ProtectedRoute roles={['organizer', 'admin']}><Page title="Organizer Dashboard" /></ProtectedRoute>} />
-        <Route path="/admin" element={<ProtectedRoute roles={['admin']}><Page title="Admin Dashboard" /></ProtectedRoute>} />
-        <Route path="/events/new" element={<Page title="Add New Event" />} />
-        <Route path="/category/:category" element={<Page title="Category Events" />} />
+        <Route path="/organizer" element={<ProtectedRoute roles={['organizer', 'admin']}><OrganizerDashboard /></ProtectedRoute>} />
+        <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/events/new" element={<ProtectedRoute roles={['organizer', 'admin']}><EventForm /></ProtectedRoute>} />
+        <Route path="/category/:category" element={<Explore />} />
+        <Route path="/saved" element={<ProtectedRoute><SavedEvents /></ProtectedRoute>} />
+        <Route path="/about" element={<InfoPages />} />
+        <Route path="/contact" element={<InfoPages />} />
+        <Route path="/settings" element={<InfoPages />} />
         <Route path="/events/:id" element={<EventDetails />} />
-        <Route path="*" element={<Page title="Page not found" />} />
+        <Route path="*" element={<main className="simple-page"><h1>Page not found</h1><p>This Eventora page does not exist.</p><Link to="/">Return home</Link></main>} />
       </Routes>
       <AiButton />
       <footer className="footer">
         <div className="footer-brand"><strong>EVENTORA</strong><p>Every City. Every Experience.</p></div>
-        <div><span>Discover</span><a href="/explore">Explore events</a><a href="/nearby">Nearby</a><a href="/map">Map</a></div>
-        <div><span>Community</span><a href="/groups">Join With Me</a><a href="/ai">AI Assistant</a></div>
+        <div><span>Discover</span><Link to="/explore">Explore events</Link><Link to="/nearby">Nearby</Link><Link to="/map">Map</Link><Link to="/saved">Saved events</Link></div>
+        <div><span>Community</span><Link to="/groups">Join With Me</Link><Link to="/ai">AI Assistant</Link><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/settings">Settings</Link></div>
         <p className="copyright">© 2026 Eventora. Public discovery for every community.</p>
       </footer>
     </div>

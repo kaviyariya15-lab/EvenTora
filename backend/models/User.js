@@ -8,9 +8,14 @@ const userSchema = new mongoose.Schema({
   phone: { type: String, default: '' },
   profileImage: { type: String, default: '' },
   city: String,
+  district: String,
   state: String,
   language: { type: String, enum: ['en', 'ta'], default: 'en' },
   interests: [String],
+  privacy: {
+    shareLocationWithGroup: { type: Boolean, default: true }
+  },
+  sourceType: { type: String, enum: ['manual', 'demo'], default: 'manual' },
   isActive: { type: Boolean, default: true }
 }, { timestamps: true });
 

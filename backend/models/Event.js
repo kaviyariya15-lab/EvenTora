@@ -33,6 +33,7 @@ const eventSchema = new mongoose.Schema({
   hasFood: { type: Boolean, default: false },
   foodDetails: String,
   images: [String],
+  viewCount: { type: Number, min: 0, default: 0 },
   imageMetadata: { type: mongoose.Schema.Types.Mixed, default: {} },
   contactDetails: mongoose.Schema.Types.Mixed,
   registrationUrl: String,

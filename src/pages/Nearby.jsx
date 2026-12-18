@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, MapPin, Navigation } from 'lucide-react';
 import { api } from '../services/api';
+import { formatEventDate } from '../utils/eventDate';
 
 export default function Nearby() {
   const [events, setEvents] = useState([]);
@@ -53,7 +54,7 @@ export default function Nearby() {
           {events.map((event) => (
             <article className="neon-event-card" key={event._id}>
               <div className="event-card-content">
-                <p className="event-date"><CalendarDays size={14} /> {new Date(event.startDate).toLocaleDateString()}</p>
+                <p className="event-date"><CalendarDays size={14} /> {formatEventDate(event.startDate)}</p>
                 <h3><Link to={`/events/${event._id}`}>{event.title}</Link></h3>
                 <p className="event-location"><MapPin size={14} /> {event.city}, {event.state}</p>
                 <Link className="event-link" to={`/events/${event._id}`}>View event</Link>

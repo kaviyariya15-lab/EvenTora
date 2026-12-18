@@ -8,6 +8,8 @@
   "notifications": "Notifications",
   "language": "Language",
   "login": "Log in",
+  "signUp": "Sign up",
+  "logout": "Log out",
   "addEvent": "Add event",
   "tagline": "Every City. Every Experience.",
   "searchPlaceholder": "Search events, camps, workshops...",

@@ -9,9 +9,9 @@ const demoEvents = [
     seedKey: 'chennai-ai-summit',
     title: 'Chennai AI & Robotics Summit',
     description: 'A practical technology meetup covering artificial intelligence, robotics and startup opportunities.',
-    category: 'Technology', subcategory: 'AI and Robotics', location: 'Codissia Hall, Chennai',
-    address: 'Guindy, Chennai', city: 'Chennai', district: 'Chennai', state: 'Tamil Nadu', pincode: '600032',
-    coordinates: [80.2230, 13.0076], startDate: '2027-01-18T09:00:00.000Z', endDate: '2027-01-18T17:00:00.000Z',
+    category: 'Technology', subcategory: 'AI and Robotics', location: 'Chennai Trade Centre',
+    address: 'Nandambakkam, Chennai', city: 'Chennai', district: 'Chennai', state: 'Tamil Nadu', pincode: '600089',
+    coordinates: [80.2005, 13.0109], startDate: '2027-01-18T09:00:00.000Z', endDate: '2027-01-18T17:00:00.000Z',
     startTime: '09:00', endTime: '17:00', isFree: true, ticketPrice: 0,
   },
   {
@@ -142,6 +142,12 @@ const demoEvents = [
   }
 ];
 
+const indiaEventDate = (dateValue, timeValue) => {
+  const [year, month, day] = dateValue.slice(0, 10).split('-').map(Number);
+  const [hour, minute] = timeValue.split(':').map(Number);
+  return new Date(Date.UTC(year, month - 1, day, hour, minute) - 330 * 60 * 1000);
+};
+
 if (process.env.NODE_ENV === 'production') {
   console.error('Demo event seeding is disabled in production.');
   process.exit(1);
@@ -152,6 +158,10 @@ if (!process.env.MONGODB_URI) {
 }
 
 await mongoose.connect(process.env.MONGODB_URI);
+if (mongoose.connection.name !== 'eventora') {
+  await mongoose.disconnect();
+  throw new Error(`Refusing to seed database "${mongoose.connection.name || 'unknown'}"; expected "eventora".`);
+}
 
 const legacyImageMap = {
   Technology: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=85',
@@ -177,8 +187,8 @@ for (const event of demoEvents) {
         images: [legacyImageMap[data.category] || legacyImageMap.Community],
         imageMetadata: { url: legacyImageMap[data.category] || legacyImageMap.Community, source: 'Unsplash', alt: `${data.category} event in ${data.city}` },
         coordinates: { type: 'Point', coordinates: data.coordinates },
-        startDate: new Date(data.startDate),
-        endDate: new Date(data.endDate),
+        startDate: indiaEventDate(data.startDate, data.startTime),
+        endDate: indiaEventDate(data.endDate, data.endTime),
         sourceType: 'demo',
         sourceUrl,
         verificationStatus: 'approved',

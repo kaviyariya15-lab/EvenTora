@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Bell, Languages, MapPin, Menu, Plus, Sparkles, X } from 'lucide-react';
+import { Bell, Languages, Menu, Plus, Sparkles, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
@@ -53,18 +53,18 @@ export default function Navbar() {
             <option value="ta">தமிழ்</option>
           </select>
         </label>
-        <Link className="icon-button" to="/notifications" aria-label={t('notifications')}>
-          <Bell size={19} />{unread > 0 && <span className="notification-dot" />}
+        <Link className="icon-button" to="/notifications" aria-label={`${t('notifications')}${unread > 0 ? `, ${unread} unread` : ''}`}>
+          <Bell size={19} />{unread > 0 && <span className="notification-count">{unread > 99 ? '99+' : unread}</span>}
         </Link>
         {user ? (
           <>
-            <Link className="nav-user" to={user.role === 'admin' ? '/admin' : user.role === 'organizer' ? '/organizer' : '/profile'}>{user.name?.split(' ')[0] || 'Account'}</Link>
-            <button className="nav-logout" type="button" onClick={handleLogout}>Log out</button>
+              <Link className="nav-user" to={user.role === 'admin' ? '/admin' : user.role === 'organizer' ? '/organizer' : '/profile'}>{user.name?.split(' ')[0] || 'Account'}</Link>
+              <button className="nav-logout" type="button" onClick={handleLogout}>{t('logout')}</button>
           </>
         ) : (
           <>
             <Link className="nav-login" to="/login">{t('login')}</Link>
-            <Link className="nav-signup" to="/register">Sign up</Link>
+            <Link className="nav-signup" to="/register">{t('signUp')}</Link>
           </>
         )}
         {(user?.role === 'organizer' || user?.role === 'admin') && <Link className="add-event-button" to="/events/new"><Plus size={16} /> {t('addEvent')}</Link>}

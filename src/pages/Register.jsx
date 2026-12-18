@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 export default function Register() {
   const { user, register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '', role: 'user', city: '', state: '' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '', role: 'user', city: '', district: '', state: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
@@ -36,6 +36,7 @@ export default function Register() {
         password: form.password,
         role: form.role,
         city: form.city,
+        district: form.district,
         state: form.state
       });
       navigate(authenticatedUser.role === 'organizer' ? '/organizer' : '/profile', { replace: true });
@@ -65,6 +66,7 @@ export default function Register() {
           <label>Email address<div className={errors.email ? 'auth-input error' : 'auth-input'}><Mail /><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" autoComplete="email" /></div>{errors.email && <span className="field-error">{errors.email}</span>}</label>
           <div className="auth-grid">
             <label>City<div className="auth-input"><MapPin /><input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="City" /></div></label>
+            <label>District<div className="auth-input"><MapPin /><input value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })} placeholder="District" /></div></label>
             <label>State<div className="auth-input"><MapPin /><input value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} placeholder="State" /></div></label>
           </div>
           <label>Password<div className={errors.password ? 'auth-input error' : 'auth-input'}><LockKeyhole /><input type={showPassword ? 'text' : 'password'} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Minimum 8 characters" autoComplete="new-password" /><button type="button" className="password-toggle" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff /> : <Eye />}</button></div>{errors.password && <span className="field-error">{errors.password}</span>}</label>

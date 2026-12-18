@@ -14,6 +14,7 @@ import usersRoutes from './routes/users.js';
 import groupsRoutes from './routes/groups.js';
 import notificationsRoutes from './routes/notifications.js';
 import reportsRoutes from './routes/reports.js';
+import organizerRoutes from './routes/organizer.js';
 import { startReminderJob } from './jobs/reminders.js';
 
 dotenv.config();
@@ -39,6 +40,7 @@ app.use('/api/events', eventRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/organizer', organizerRoutes);
 app.use('/api/districts', districtRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/groups', groupsRoutes);

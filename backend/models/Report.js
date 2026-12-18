@@ -5,7 +5,8 @@ const reportSchema = new mongoose.Schema({
   reporter: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   reason: { type: String, enum: ['fake', 'incorrect_location', 'cancelled', 'inappropriate'], required: true },
   details: { type: String, default: '' },
-  status: { type: String, enum: ['pending', 'reviewed', 'dismissed'], default: 'pending', index: true }
+  status: { type: String, enum: ['pending', 'reviewed', 'dismissed'], default: 'pending', index: true },
+  sourceType: { type: String, enum: ['manual', 'demo'], default: 'manual' }
 }, { timestamps: true });
 
 reportSchema.index({ event: 1, reporter: 1 }, { unique: true });

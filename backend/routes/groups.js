@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import mongoose from 'mongoose';
 import { requireAuth } from '../middleware/auth.js';
 import Event from '../models/Event.js';
 import EventGroup from '../models/EventGroup.js';
@@ -7,6 +6,20 @@ import GroupMembership from '../models/GroupMembership.js';
 import Notification from '../models/Notification.js';
 
 const router = Router();
+
+router.get('/', async (_req, res) => {
+  const groups = await EventGroup.find({ status: 'open' })
+    .populate('event', 'title category city state startDate images isActive verificationStatus')
+    .populate('host', 'name profileImage')
+    .sort({ createdAt: -1 })
+    .limit(100);
+  const availableGroups = groups.filter((group) => group.event?.isActive && group.event.verificationStatus === 'approved');
+  const result = await Promise.all(availableGroups.map(async (group) => {
+    const participantCount = await GroupMembership.countDocuments({ group: group._id, status: 'accepted' });
+    return { ...group.toObject(), participantCount, remainingSeats: Math.max(0, group.participantLimit - participantCount) };
+  }));
+  res.json(result);
+});
 
 router.post('/', requireAuth, async (req, res) => {
   const { eventId, title, description = '', participantLimit, meetingInstructions = '' } = req.body;
@@ -31,12 +44,31 @@ router.get('/event/:eventId', async (req, res) => {
   res.json(result);
 });
 
+router.get('/:groupId', async (req, res) => {
+  const group = await EventGroup.findById(req.params.groupId)
+    .populate('event', 'title category city state startDate images isActive verificationStatus')
+    .populate('host', 'name profileImage city state privacy');
+  if (!group || !group.event?.isActive || group.event.verificationStatus !== 'approved') {
+    return res.status(404).json({ message: 'Group not found.' });
+  }
+  const [members, participantCount] = await Promise.all([
+    GroupMembership.find({ group: group._id, status: 'accepted' }).populate('user', 'name profileImage city state privacy'),
+    GroupMembership.countDocuments({ group: group._id, status: 'accepted' })
+  ]);
+  res.json({ ...group.toObject(), members, participantCount, remainingSeats: Math.max(0, group.participantLimit - participantCount) });
+});
+
 router.get('/:groupId/members', requireAuth, async (req, res) => {
   const group = await EventGroup.findById(req.params.groupId);
   if (!group) return res.status(404).json({ message: 'Group not found.' });
   if (group.host.toString() !== req.user._id.toString()) return res.status(403).json({ message: 'Only the host can view requests.' });
   const members = await GroupMembership.find({ group: group._id }).populate('user', 'name profileImage').sort({ createdAt: -1 });
   res.json(members);
+});
+
+router.get('/:groupId/membership', requireAuth, async (req, res) => {
+  const membership = await GroupMembership.findOne({ group: req.params.groupId, user: req.user._id }).select('status');
+  res.json({ status: membership?.status || null });
 });
 
 router.patch('/:groupId/status', requireAuth, async (req, res) => {
